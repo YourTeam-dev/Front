@@ -2,9 +2,19 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
-import { DoctorCard } from './components/DoctorCard'
 import { Navbar } from './components/Navbar'
-import { ThemeTestCard } from './components/ThemeTestCard'
+import React from "react";
+import { Hero } from "./components/Hero";
+import { FindYourDoctor } from "./components/FindYourDoctor";
+import { WhyChooseHealthConnect } from "./components/WhyChooseHealthConnect";
+import { PatientTestimonials } from "./components/PatientTestimonials";
+import DoctorCard from './components/DoctorCard'
+import PatientInfo from './components/PatientInfo'
+import ConsultationType from './components/ConnsultationType'
+import DateTime from './components/DateTime'
+import { Confirmation } from './components/Confirmation'
+import { AllHero } from './components/AllHero'
+
 
 import { AlertCircleIcon, CheckCircle2Icon, PopcornIcon } from "lucide-react"
 import {
@@ -14,46 +24,54 @@ import {
 } from "./components/ui/alert"
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [currentStep, setCurrentStep] = useState(1);
+  const [bookingData, setBookingData] = useState({
+    date: '',
+    time: '',
+    consultationType: '',
+    patientInfo: {}
+  });
+
+  const nextStep = () => {
+    if (currentStep < 4) {
+      setCurrentStep(currentStep + 1);
+    }
+  };
+
+  const prevStep = () => {
+    if (currentStep > 1) {
+      setCurrentStep(currentStep - 1);
+    }
+  };
+
+  const updateBookingData = (data: any) => {
+    setBookingData({ ...bookingData, ...data });
+  };
+
+  const renderCurrentStep = () => {
+    switch (currentStep) {
+      case 1:
+        return <DateTime onNext={nextStep} bookingData={bookingData} updateBookingData={updateBookingData} />;
+      case 2:
+        return <ConsultationType onNext={nextStep} onPrev={prevStep} bookingData={bookingData} updateBookingData={updateBookingData} />;
+      case 3:
+        return <PatientInfo onNext={nextStep} onPrev={prevStep} bookingData={bookingData} updateBookingData={updateBookingData} />;
+      case 4:
+        return <Confirmation onPrev={prevStep} bookingData={bookingData} />;
+      default:
+        return <DateTime onNext={nextStep} bookingData={bookingData} updateBookingData={updateBookingData} />;
+    }
+  };
 
   return (
-    // <div>
-    //   <Navbar />
-    
-      
-    //   <div className=" grid w-full max-w-xl items-start gap-4">
-      
-    //   <Alert >
-    //     <CheckCircle2Icon />
-    //     <AlertTitle>Success! Your changes have been saved</AlertTitle>
-    //     <AlertDescription>
-    //       This is an alert with icon, title and description.
-    //     </AlertDescription>
-    //   </Alert>
-    //   <Alert>
-    //     <PopcornIcon />
-    //     <AlertTitle>
-    //       This Alert has a title and an icon. No description.
-    //     </AlertTitle>
-    //   </Alert>
-    //   <Alert variant="destructive">
-    //     <AlertCircleIcon />
-    //     <AlertTitle>Unable to process your payment.</AlertTitle>
-    //     <AlertDescription>
-    //       <p>Please verify your billing information and try again.</p>
-    //       <ul className="list-inside list-disc text-sm">
-    //         <li>Check your card details</li>
-    //         <li>Ensure sufficient funds</li>
-    //         <li>Verify billing address</li>
-    //       </ul>
-    //     </AlertDescription>
-    //   </Alert>
-    //   <DoctorCard name="Dr. John Doe" specialty="Cardiologist" imageUrl="https://via.placeholder.com/150" />
-    // </div>
-    // </div>
-    <>
-    <ThemeTestCard />
-    </>
+    <div>
+      <Navbar />
+      <div>
+        <AllHero />
+
+        {/* {renderCurrentStep()} */}
+      </div>
+    </div>
   )
 }
 

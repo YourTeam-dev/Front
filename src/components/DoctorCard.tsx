@@ -1,33 +1,27 @@
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "../components/ui/card";
-import { Avatar, AvatarImage, AvatarFallback } from "../components/ui/avatar";
-import { Button } from "../components/ui/button";
+import React from "react";
+import { Star } from "lucide-react";
 
-interface DoctorCardProps {
-  name: string;
-  specialty: string;
-  imageUrl?: string;
-}
+export default function DoctorCard() {
 
-export function DoctorCard({ name, specialty, imageUrl }: DoctorCardProps) {
   return (
-    <Card className="w-80 shadow-md">
-      <CardHeader className="flex flex-col items-center">
-        <Avatar className="w-20 h-20 mb-2">
-          {imageUrl ? (
-            <AvatarImage src={imageUrl} alt={name} />
-          ) : (
-            <AvatarFallback>{name[0]}</AvatarFallback>
-          )}
-        </Avatar>
-        <CardTitle>{name}</CardTitle>
-        <CardDescription>{specialty}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        {/* Add more doctor info here if needed */}
-      </CardContent>
-      <CardFooter className="flex justify-center">
-                <Button className="bg-primary text-white font-bold text-lg">Book Appointment</Button>
-      </CardFooter >
-    </Card>
+    <div style={{ backgroundColor: "#F8FCFF", borderRadius: "10px", padding: "20px", margin: "40px", boxShadow: "0 7px 4px rgba(0,0,0,0.1)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div style={{ display: "flex", gap: "25px", alignItems: "center" }}>
+        <div style={{ marginLeft: "30px", backgroundColor: "#008CBA", color: "white", width: "100px", height: "100px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "20px", fontWeight: "bold" }}>
+          Dr
+        </div>
+        <div>
+          <h2 style={{ fontSize: "18px", fontWeight: "bold", color: "#333" }}>Dr. Sarah Johnson</h2>
+          <p style={{ color: "#008CBA", fontWeight: "medium" }}>Cardiologist</p>
+          <div style={{ display: "flex", alignItems: "center", fontSize: "14px", marginTop: "5px" }}>
+            <span style={{ color: "#FFD700" }}>★★★★★</span>
+            <span style={{ color: "#666", fontWeight: "bold", marginLeft: "5px" }}>4.9 (127 reviews)</span>
+          </div>
+          <div style={{ fontSize: "12px", color: "#666", marginTop: "5px" }}>
+            15 years experience | New York, NY | Available Today
+          </div>
+        </div>
+      </div>
+      <div style={{ color: "#008CBA", fontSize: "18px", fontWeight: "bold" }}>$150</div>
+    </div>
   );
-}
+};
